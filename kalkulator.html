@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator mocy elektrowni wodnej</title>
+<link rel="stylesheet" href="style.css">
+<script>
+function obliczMoc() {
+    const rho = 1000; // gęstość wody [kg/m³]
+    const g = 9.81; // przyspieszenie ziemskie [m/s²]
+    const przeplyw = parseFloat(document.getElementById("przeplyw").value);
+    const wysokosc = parseFloat(document.getElementById("wysokosc").value);
+    const sprawnosc = parseFloat(document.getElementById("sprawnosc").value) / 100;
+
+    if (isNaN(przeplyw) || isNaN(wysokosc) || isNaN(sprawnosc)) {
+        alert("Wprowadź poprawne wartości!");
+        return;
+    }
+
+    const moc = rho * g * przeplyw * wysokosc * sprawnosc / 1_000_000;
+    document.getElementById("wynik").textContent = 
+        "Moc elektrowni: " + moc.toFixed(2) + " MW";
+}
+</script>
+</head>
+<body>
+
+<header>
+    <h1>Kalkulator mocy elektrowni wodnej</h1>
+</header>
+
+<nav>
+    <a href="index.html">Wprowadzenie</a>
+    <a href="dzialanie.html">Działanie</a>
+    <a href="elektrownie.html">Największe elektrownie</a>
+    <a href="skandynawia.html">Klejnot Skandynawii</a>
+    <a href="kalkulator.html">Kalkulator mocy</a>
+</nav>
+
+<main>
+    <section>
+        <h2>Oblicz generowaną moc</h2>
+        <p>Wzór: <b>P = ρ × g × Q × H × η</b></p>
+        <form onsubmit="event.preventDefault(); obliczMoc();">
+            <label>Przepływ Q (m³/s): <input type="number" id="przeplyw" step="0.1"></label><br><br>
+            <label>Wysokość spadu H (m): <input type="number" id="wysokosc" step="0.1"></label><br><br>
+            <label>Sprawność η (%): <input type="number" id="sprawnosc" step="0.1" value="90"></label><br><br>
+            <button type="submit">Oblicz</button>
+        </form>
+        <p id="wynik"></p>
+    </section>
+
+    <aside>
+        <h3>Przykład</h3>
+       	   <p>Dla przepływu 200 m³/s, spadu 30 m i sprawności 90%, moc wynosi około 53 MW.</p>
+      <img src="img/wods.webp"
+				     alt="Wodospad" width="80%">
+	</aside>
+</main>
+
+<footer>
+    © 2025 Energia wodna – projekt edukacyjny
+</footer>
+
+</body>
+</html>
